@@ -69,7 +69,7 @@ public static class HM2 {
    if(hashes[i]!=original[i] && hashes[i]!=patched[i])throw new Exception("版本不匹配，未修改文件。请检查 "+files[i]);
    if(hashes[i]!=target[i])changes++;
   }
-  if(changes==0){Console.WriteLine(undo?"已经是原版。":"已经安装 v12。");return;}
+  if(changes==0){Console.WriteLine(undo?"已经是原版。":"已安装简体中文补丁。");return;}
   if(!undo && changes!=2)throw new Exception("文件版本混合，请先还原。");
   string backup=Path.Combine(dir,"HM2-ZH-backups");
   if(Directory.Exists(backup)&&(File.GetAttributes(backup)&FileAttributes.ReparsePoint)!=0)throw new Exception("备份目录不能是链接。");
@@ -87,7 +87,7 @@ public static class HM2 {
    if(result[0]==null)throw new Exception("未找到匹配的原版备份，请使用 Steam 验证文件完整性。");
   }else{
    using(var data=new MemoryStream()){
-    for(int k=0;k<4;k++){var part=File.ReadAllBytes(Path.Combine(here,"v12."+k.ToString("000")));data.Write(part,0,part.Length);}
+    for(int k=0;k<4;k++){var part=File.ReadAllBytes(Path.Combine(here,"patch."+k.ToString("000")));data.Write(part,0,part.Length);}
     if(Hash(data.ToArray())!=payload)throw new Exception("补丁校验失败，请重新下载完整 ZIP。");
     data.Position=0;
     using(var reader=new BinaryReader(new GZipStream(data,CompressionMode.Decompress))){
